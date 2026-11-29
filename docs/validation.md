@@ -79,6 +79,13 @@ Relatórios anteriores foram preservados para rastrear as correções; apenas os
 - SonarQube `analyze_code_snippet` no teste JavaScript, projectKey `ai-driven-software-engineering`, scope TEST: 0 issues. Markdown, JSON e YAML não são aceitos por essa operação; parser, teste de rotas, actionlint e revisão verificam esses arquivos.
 - Pages run 46220475775 (tentativa 2) concluiu com sucesso; a home e as URLs diretas `/v/1.0.0/?lang=pt`, `?lang=en` e `?lang=es` responderam HTTP 200 com o nome do projeto. O primeiro CI 46220475821 expôs a incompatibilidade do validador com páginas localizadas. A correção passou localmente: 6 testes Python, 7 testes Node, 83 Markdown/29 requisições Postman/3 configurações, actionlint nos dois workflows e Sonar Python MAIN/TEST com 0 issues. O CI corrigido 46221539428 concluiu com sucesso nos quatro jobs: dependencies, backend, frontend e integration, incluindo Maven verify, lint, typecheck, cobertura, build, Compose, smoke HTTP, Playwright e scans Trivy.
 
+## GitPageDocs 0.0.33 - catálogo unificado
+
+- Atualização limitada ao catálogo oficial `gitpagelayouts/config.json`, templates e runtime fixados em `v0.0.33`; a versão documental permanece `1.0.0`. Código da aplicação, rotas, idiomas e dados locais foram preservados.
+- MCP iniciado com escopo deste repositório: 20 ferramentas e 7 recursos descobertos; leitura de `project://config` e `list_files` executadas.
+- Validação local: 7 testes Node, 6 testes Python, 83 documentos Markdown, 29 requisições Postman, 3 configurações de entrega e actionlint 1.7.7 nos dois workflows aprovados. A primeira execução Python não encontrou `jsonschema`; a repetição com as dependências existentes em `.tmp/validators` passou.
+- JSON, YAML e Markdown não são cobertos pelo Sonar de snippets; os validadores do repositório cobrem estes arquivos. Context7 atingiu a quota mensal; a documentação oficial do GitHub Actions foi consultada como alternativa. Evidência local e resultado remoto ficam separados no artefato local `artifacts/gitpagedocs-0.0.33.json`.
+
 ## Versões registradas
 
 | Componente | Versão/configuração |
@@ -180,6 +187,13 @@ Earlier reports were preserved to trace corrections; only the files and digests 
 - Both configuration JSON files passed parsing; actionlint v1.7.7 passed the new workflow; all six Action SHAs were confirmed through GitHub's official API. `git diff --check` passed.
 - SonarQube `analyze_code_snippet` on the JavaScript test, projectKey `ai-driven-software-engineering`, TEST scope: 0 issues. Markdown, JSON, and YAML are not accepted by this operation; parsing, route test, actionlint, and review cover those files.
 - Pages run 46220475775 (attempt 2) completed successfully; the home and direct `/v/1.0.0/?lang=pt`, `?lang=en`, and `?lang=es` URLs returned HTTP 200 with the project name. The first CI run 46220475821 exposed the validator incompatibility with localized pages. The correction passed locally: 6 Python tests, 7 Node tests, 83 Markdown files/29 Postman requests/3 delivery configs, actionlint on both workflows, and Sonar Python MAIN/TEST with 0 issues. Corrected CI run 46221539428 completed successfully in all four jobs: dependencies, backend, frontend, and integration, including Maven verify, lint, typecheck, coverage, build, Compose, HTTP smoke, Playwright, and Trivy scans.
+
+## GitPageDocs 0.0.33 - unified catalog
+
+- The change is limited to the official `gitpagelayouts/config.json` catalog, templates and runtime pinned to `v0.0.33`; the documentation version remains `1.0.0`. Application code, routes, languages and local data were preserved.
+- MCP started with this repository as its scope: 20 tools and 7 resources discovered; `project://config` and `list_files` were read.
+- Local validation passed: 7 Node tests, 6 Python tests, 83 Markdown documents, 29 Postman requests, 3 delivery configurations and actionlint 1.7.7 on both workflows. The first Python invocation lacked `jsonschema`; rerunning with the existing `.tmp/validators` dependencies passed.
+- JSON, YAML and Markdown are not covered by Sonar snippet analysis; repository validators cover these files. Context7 reached its monthly quota; official GitHub Actions documentation was consulted instead. Local checks and remote results are recorded separately in the local artifact `artifacts/gitpagedocs-0.0.33.json`.
 
 ## Recorded versions
 

@@ -115,7 +115,7 @@ compose.yaml    Serviços frontend/backend/postgres
 
 ## Documentação e demonstração
 
-[Documentação interativa (GitPageDocs 0.0.32)](https://vidigal-code.github.io/ai-driven-software-engineering/)
+[Documentação interativa (GitPageDocs 0.0.33)](https://vidigal-code.github.io/ai-driven-software-engineering/)
 
 [Arquitetura](docs/architecture.md) · [Fluxo](docs/development-workflow.md) · [Segurança](docs/security.md) · [Testes](docs/testing.md) · [Guia Swagger](docs/swagger-guide.md) · [Rastreabilidade](docs/traceability.md) · [Apresentação de5/15 minutos](docs/presentation-guide.md) · [Validação e limitações](docs/validation-updates.md) · [PRs de dependências](docs/dependency-pr-validation.md).
 
@@ -239,7 +239,7 @@ compose.yaml    Frontend/backend/postgres services
 
 ## Documentation and demonstration
 
-[Interactive documentation (GitPageDocs 0.0.32)](https://vidigal-code.github.io/ai-driven-software-engineering/)
+[Interactive documentation (GitPageDocs 0.0.33)](https://vidigal-code.github.io/ai-driven-software-engineering/)
 
 [Architecture](docs/architecture.md) · [Workflow](docs/development-workflow.md) · [Security](docs/security.md) · [Testing](docs/testing.md) · [Swagger guide](docs/swagger-guide.md) · [Traceability](docs/traceability.md) · [5/15-minute presentation](docs/presentation-guide.md) · [Dependency PRs](docs/dependency-pr-validation.md).
 

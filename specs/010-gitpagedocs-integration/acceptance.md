@@ -7,7 +7,7 @@ Dado o contrato da versão 1.0.0, quando o leitor escolhe PT, EN ou ES, visão g
 As páginas descrevem biblioteca e Studio conforme README/docs, usam fontes públicas e diferenciam simulação de evidência real. Nenhum valor de `.env`, chave ou dado de banco entra no site. A documentação original e a aplicação permanecem intactas.
 
 ## CA-DOC-003 — Pages do projeto (RF-DOC-004)
-O workflow clona a tag v0.0.32, desativa a busca de repositórios dentro de Actions antes do build, exporta sob o caminho do repositório e publica com `contents: read`, `pages: write` e `id-token: write`. O run do commit enviado precisa concluir com sucesso e a página inicial deve ser a documentação do projeto.
+O workflow clona a tag v0.0.33, desativa a busca de repositórios dentro de Actions antes do build, exporta sob o caminho do repositório e publica com `contents: read`, `pages: write` e `id-token: write`. O run do commit enviado precisa concluir com sucesso e a página inicial deve ser a documentação do projeto.
 
 ## CA-DOC-004 — validação e autoria (RF-DOC-006)
 JSON e destinos de todas as rotas passam; actionlint e diff não mostram erros; testes/compilação aplicáveis passam ou as limitações ficam explícitas. O novo commit tem assinatura GPG válida de kauanvidigalcontato. Resultados ficam em docs/validation.md, sem marcar como aprovado o que não foi executado.
