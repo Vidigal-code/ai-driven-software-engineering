@@ -10,6 +10,7 @@ O repositório possui README e documentação técnica bilíngue, mas ainda não
 - RF-DOC-004: construir o visualizador a partir da tag v0.0.32 em workflow próprio de Pages, com permissões mínimas e busca de repositórios desativada antes da exportação estática.
 - RF-DOC-005: preservar código, documentação técnica existente, configuração local, volumes e dados do projeto. O site não modifica a execução Docker da aplicação.
 - RF-DOC-006: validar contrato de rotas, JSON, Markdown, workflow, build remoto e assinatura do novo commit. Falha ou ausência de execução deve ser registrada sem alegar aprovação.
+- RF-DOC-007: aceitar páginas GitPageDocs localizadas em arquivos separados, com título H1 e o mesmo conjunto de nomes em PT/EN/ES por versão, preservando os dois blocos bilíngues exigidos dos demais documentos.
 
 ## Critérios de borda e segurança
 Uma rota ausente em qualquer idioma impede a publicação. Links externos usam caminhos públicos do repositório; arquivos ignorados e segredos locais não entram no artefato. O workflow usa somente leitura do código e permissões necessárias para Pages. Um build de Pages com home de busca, mesmo concluído, não atende o requisito de documentação do projeto.

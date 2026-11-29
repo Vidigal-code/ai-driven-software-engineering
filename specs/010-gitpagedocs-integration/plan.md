@@ -9,6 +9,7 @@ Usar configuração local pequena em `gitpagedocs/` e o baseline do runtime 0.0.
 3. Redigir nove páginas Markdown específicas do repositório a partir de README, docs/architecture.md, docs/security.md, docs/testing.md e docs/validation.md. Separar claramente resultados reais da simulação.
 4. Criar workflow Pages independente do CI. Clonar a tag v0.0.32, copiar apenas `gitpagedocs/`, aplicar o guard para `GITPAGEDOCS_REPOSITORY_SEARCH=false` em Actions, instalar com lockfile e exportar em `/<repository>/`.
 5. Testar o contrato primeiro em RED e depois em GREEN. Validar JSON, caminhos, workflow com actionlint, diff, MCP e build/deploy do Pages. Arquivos Markdown/JSON/YAML usam analisadores adequados porque o Sonar de snippets não aceita essas linguagens.
+6. Ajustar o validador documental somente para caminhos `gitpagedocs/docs/versions/<versão>/{pt,en,es}/*.md`: exigir H1, os três diretórios e arquivos de nomes equivalentes. Manter a regra bilíngue em `docs/` e executar regressões no CI.
 
 ## Impacto
 Não há nova dependência da aplicação, API, banco ou segredo. A publicação ocorre no GitHub Actions e consome recursos apenas no build. O catálogo pequeno reduz manutenção; documentos técnicos existentes continuam acessíveis como fonte detalhada.

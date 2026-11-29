@@ -6,3 +6,4 @@
 - [x] T04: criar workflow Pages v0.0.32 com guard da busca de repositórios e permissões mínimas.
 - [ ] T05: validar JSON, rotas, Markdown, YAML, MCP, testes, build e qualidade aplicáveis; registrar resultados reais.
 - [ ] T06: revisar padrões e escopo, assinar o commit como kauanvidigalcontato, enviar a main e confirmar o workflow Pages.
+- [x] T07: reproduzir falha do validador no CI, testar idiomas/páginas ausentes, permitir somente páginas localizadas completas e preservar a exigência bilíngue geral.

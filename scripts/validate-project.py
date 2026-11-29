@@ -17,6 +17,7 @@ IGNORED_DIRECTORIES = {
 }
 SPEC_FILES = {"spec.md", "plan.md", "tasks.md", "acceptance.md"}
 OPERATIONAL_DIRECTORIES = {".ai", ".specify", "specs"}
+LOCALIZED_LANGUAGES = {"pt", "en", "es"}
 GENERAL_MARKERS = (
     "### 🇧🇷 Descrição em Português",
     "<summary><strong>Ver Detalhes</strong></summary>",
@@ -45,8 +46,27 @@ def validate_documentation() -> int:
         content = document.read_text(encoding="utf-8-sig")
         require(bool(content.strip()), f"Empty document: {relative}")
         operational = relative.name == "AGENTS.md" or relative.parts[0] in OPERATIONAL_DIRECTORIES
+        localized = (
+            len(relative.parts) == 6
+            and relative.parts[:3] == ("gitpagedocs", "docs", "versions")
+            and relative.parts[4] in LOCALIZED_LANGUAGES
+        )
         if operational:
             require(GENERAL_MARKERS[2] not in content.splitlines(), f"Operational document must use Portuguese only: {relative}")
+        elif localized:
+            require(content.lstrip().startswith("# "), f"Missing localized title: {relative}")
+            version_folder = ROOT.joinpath(*relative.parts[:4])
+            for language in sorted(LOCALIZED_LANGUAGES):
+                counterpart_directory = version_folder / language
+                require(
+                    counterpart_directory.is_dir(),
+                    f"Missing localized counterpart directory: {counterpart_directory.relative_to(ROOT)}",
+                )
+                counterpart = counterpart_directory / relative.name
+                require(
+                    counterpart.is_file(),
+                    f"Missing localized counterpart: {counterpart.relative_to(ROOT)}",
+                )
         else:
             require(all(marker in content for marker in GENERAL_MARKERS), f"Missing bilingual structure: {relative}")
             require(content.count("<details>") == content.count("</details>") == 2, f"Invalid details blocks: {relative}")

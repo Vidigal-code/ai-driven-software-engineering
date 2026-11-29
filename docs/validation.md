@@ -77,7 +77,7 @@ Relatórios anteriores foram preservados para rastrear as correções; apenas os
 - MCP GitPageDocs com escopo deste repositório: 20 tools e 7 resources descobertos; `list_files`, `read_file` da configuração e do teste, `project://config` e `project://readme` passaram.
 - Os dois JSON de configuração passaram no parser; `actionlint` v1.7.7 passou no novo workflow; os seis SHAs das Actions foram confirmados pela API oficial do GitHub. `git diff --check` passou.
 - SonarQube `analyze_code_snippet` no teste JavaScript, projectKey `ai-driven-software-engineering`, scope TEST: 0 issues. Markdown, JSON e YAML não são aceitos por essa operação; parser, teste de rotas, actionlint e revisão verificam esses arquivos.
-- Build e publicação do Pages, URL direta `/v/1.0.0/?lang=en` e gates completos de CI aguardam o commit e os runs remotos. Nenhuma aprovação remota é antecipada.
+- Pages run 46220475775 (tentativa 2) concluiu com sucesso; a URL direta `/v/1.0.0/?lang=en` respondeu HTTP 200 com o nome do projeto. O primeiro CI, run 46220475821, passou backend e frontend; o job dependencies falhou no validador documental anterior e integration foi pulado. A correção localizada passou localmente: 6 testes Python, 7 testes Node, validador de 83 Markdown/29 requisições Postman/3 configurações, actionlint nos dois workflows e Sonar Python MAIN/TEST com 0 issues. O novo CI remoto ainda aguarda execução.
 
 ## Versões registradas
 
@@ -96,7 +96,7 @@ Dependências gerenciadas pelo BOM seguem o pom efetivo; o lockfile fixa a árvo
 
 ## Pendências e interpretação
 
-1. **CI remoto não executado.** A existência de .github/workflows/ci.yml, validado localmente, não comprova aprovação no GitHub. Os resultados locais e a revisão de segurança acima foram efetivamente registrados.
+1. **CI remoto inicial com falha documental.** O run 46220475821 aprovou backend e frontend; dependencies falhou no formato das novas páginas localizadas e integration foi pulado. O validador e o CI foram corrigidos com regressões específicas; aguarda-se novo run para afirmar aprovação completa.
 
 O Studio mostra “Modo demonstração — execução simulada”, inclusive em tela cheia. Seus testes e aprovações animados não são evidências reais. O painel lê o snapshot dos relatórios e consulta separadamente o health da API a cada 30 segundos; não infere o estado de todos os containers. Segurança operacional e limitações de implantação permanecem descritas em [segurança](security.md). Nenhuma alteração de política de segurança foi feita nesta revisão documental.
 
@@ -179,7 +179,7 @@ Earlier reports were preserved to trace corrections; only the files and digests 
 - GitPageDocs MCP scoped to this repository: 20 tools and 7 resources discovered; `list_files`, `read_file` for config and test, `project://config`, and `project://readme` passed.
 - Both configuration JSON files passed parsing; actionlint v1.7.7 passed the new workflow; all six Action SHAs were confirmed through GitHub's official API. `git diff --check` passed.
 - SonarQube `analyze_code_snippet` on the JavaScript test, projectKey `ai-driven-software-engineering`, TEST scope: 0 issues. Markdown, JSON, and YAML are not accepted by this operation; parsing, route test, actionlint, and review cover those files.
-- The Pages build/deploy, direct URL `/v/1.0.0/?lang=en`, and full CI gates await the commit and remote runs. No remote approval is claimed in advance.
+- Pages run 46220475775 (attempt 2) completed successfully; the direct `/v/1.0.0/?lang=en` URL returned HTTP 200 with the project name. The first CI run 46220475821 passed backend and frontend; dependencies failed in the earlier documentation validator and integration was skipped. The scoped fix passed locally: 6 Python tests, 7 Node tests, the validator on 83 Markdown files/29 Postman requests/3 delivery configs, actionlint on both workflows, and Sonar Python MAIN/TEST with 0 issues. The new remote CI run is pending.
 
 ## Recorded versions
 
@@ -198,7 +198,7 @@ BOM-managed dependencies follow the effective pom; the lockfile fixes the fronte
 
 ## Pending checks and interpretation
 
-1. **Remote CI has not run.** The locally validated .github/workflows/ci.yml does not establish GitHub approval. The local results and security review above were actually recorded.
+1. **Initial remote CI had a documentation failure.** Run 46220475821 passed backend and frontend; dependencies failed on the new localized page format, so integration was skipped. The validator and CI now include targeted regressions; a new run is needed before claiming a complete pass.
 
 The Studio shows “Modo demonstração — execução simulada”, including fullscreen. Animated tests and approvals are not actual evidence. The panel reads report snapshots and separately queries API health every 30 seconds; it does not infer every container's state. Operational security and deployment limitations remain described in [security](security.md). This documentation revision changed no security policy.
 
