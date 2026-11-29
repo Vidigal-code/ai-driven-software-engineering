@@ -77,7 +77,7 @@ Relatórios anteriores foram preservados para rastrear as correções; apenas os
 - MCP GitPageDocs com escopo deste repositório: 20 tools e 7 resources descobertos; `list_files`, `read_file` da configuração e do teste, `project://config` e `project://readme` passaram.
 - Os dois JSON de configuração passaram no parser; `actionlint` v1.7.7 passou no novo workflow; os seis SHAs das Actions foram confirmados pela API oficial do GitHub. `git diff --check` passou.
 - SonarQube `analyze_code_snippet` no teste JavaScript, projectKey `ai-driven-software-engineering`, scope TEST: 0 issues. Markdown, JSON e YAML não são aceitos por essa operação; parser, teste de rotas, actionlint e revisão verificam esses arquivos.
-- Pages run 46220475775 (tentativa 2) concluiu com sucesso; a URL direta `/v/1.0.0/?lang=en` respondeu HTTP 200 com o nome do projeto. O primeiro CI, run 46220475821, passou backend e frontend; o job dependencies falhou no validador documental anterior e integration foi pulado. A correção localizada passou localmente: 6 testes Python, 7 testes Node, validador de 83 Markdown/29 requisições Postman/3 configurações, actionlint nos dois workflows e Sonar Python MAIN/TEST com 0 issues. O novo CI remoto ainda aguarda execução.
+- Pages run 46220475775 (tentativa 2) concluiu com sucesso; a home e as URLs diretas `/v/1.0.0/?lang=pt`, `?lang=en` e `?lang=es` responderam HTTP 200 com o nome do projeto. O primeiro CI 46220475821 expôs a incompatibilidade do validador com páginas localizadas. A correção passou localmente: 6 testes Python, 7 testes Node, 83 Markdown/29 requisições Postman/3 configurações, actionlint nos dois workflows e Sonar Python MAIN/TEST com 0 issues. O CI corrigido 46221539428 concluiu com sucesso nos quatro jobs: dependencies, backend, frontend e integration, incluindo Maven verify, lint, typecheck, cobertura, build, Compose, smoke HTTP, Playwright e scans Trivy.
 
 ## Versões registradas
 
@@ -94,9 +94,9 @@ Relatórios anteriores foram preservados para rastrear as correções; apenas os
 
 Dependências gerenciadas pelo BOM seguem o pom efetivo; o lockfile fixa a árvore frontend. A decisão documentada de usar JUnit Jupiter 6 com Spring Framework 7 está em [arquitetura](architecture.md). Não atribua às tags móveis das imagens um digest futuro.
 
-## Pendências e interpretação
+## Resultado remoto e interpretação
 
-1. **CI remoto inicial com falha documental.** O run 46220475821 aprovou backend e frontend; dependencies falhou no formato das novas páginas localizadas e integration foi pulado. O validador e o CI foram corrigidos com regressões específicas; aguarda-se novo run para afirmar aprovação completa.
+1. **CI remoto corrigido aprovado.** O run 46221539428 concluiu os quatro jobs com sucesso. O run inicial 46220475821 permanece registrado como falha documental anterior, sem ser contado como aprovação.
 
 O Studio mostra “Modo demonstração — execução simulada”, inclusive em tela cheia. Seus testes e aprovações animados não são evidências reais. O painel lê o snapshot dos relatórios e consulta separadamente o health da API a cada 30 segundos; não infere o estado de todos os containers. Segurança operacional e limitações de implantação permanecem descritas em [segurança](security.md). Nenhuma alteração de política de segurança foi feita nesta revisão documental.
 
@@ -179,7 +179,7 @@ Earlier reports were preserved to trace corrections; only the files and digests 
 - GitPageDocs MCP scoped to this repository: 20 tools and 7 resources discovered; `list_files`, `read_file` for config and test, `project://config`, and `project://readme` passed.
 - Both configuration JSON files passed parsing; actionlint v1.7.7 passed the new workflow; all six Action SHAs were confirmed through GitHub's official API. `git diff --check` passed.
 - SonarQube `analyze_code_snippet` on the JavaScript test, projectKey `ai-driven-software-engineering`, TEST scope: 0 issues. Markdown, JSON, and YAML are not accepted by this operation; parsing, route test, actionlint, and review cover those files.
-- Pages run 46220475775 (attempt 2) completed successfully; the direct `/v/1.0.0/?lang=en` URL returned HTTP 200 with the project name. The first CI run 46220475821 passed backend and frontend; dependencies failed in the earlier documentation validator and integration was skipped. The scoped fix passed locally: 6 Python tests, 7 Node tests, the validator on 83 Markdown files/29 Postman requests/3 delivery configs, actionlint on both workflows, and Sonar Python MAIN/TEST with 0 issues. The new remote CI run is pending.
+- Pages run 46220475775 (attempt 2) completed successfully; the home and direct `/v/1.0.0/?lang=pt`, `?lang=en`, and `?lang=es` URLs returned HTTP 200 with the project name. The first CI run 46220475821 exposed the validator incompatibility with localized pages. The correction passed locally: 6 Python tests, 7 Node tests, 83 Markdown files/29 Postman requests/3 delivery configs, actionlint on both workflows, and Sonar Python MAIN/TEST with 0 issues. Corrected CI run 46221539428 completed successfully in all four jobs: dependencies, backend, frontend, and integration, including Maven verify, lint, typecheck, coverage, build, Compose, HTTP smoke, Playwright, and Trivy scans.
 
 ## Recorded versions
 
@@ -196,9 +196,9 @@ Earlier reports were preserved to trace corrections; only the files and digests 
 
 BOM-managed dependencies follow the effective pom; the lockfile fixes the frontend dependency tree. The documented choice of JUnit Jupiter 6 with Spring Framework 7 is in [architecture](architecture.md). Do not assign a future digest to mutable image tags.
 
-## Pending checks and interpretation
+## Remote result and interpretation
 
-1. **Initial remote CI had a documentation failure.** Run 46220475821 passed backend and frontend; dependencies failed on the new localized page format, so integration was skipped. The validator and CI now include targeted regressions; a new run is needed before claiming a complete pass.
+1. **Corrected remote CI passed.** Run 46221539428 completed all four jobs successfully. Initial run 46220475821 remains recorded as the earlier documentation failure and is not counted as a pass.
 
 The Studio shows “Modo demonstração — execução simulada”, including fullscreen. Animated tests and approvals are not actual evidence. The panel reads report snapshots and separately queries API health every 30 seconds; it does not infer every container's state. Operational security and deployment limitations remain described in [security](security.md). This documentation revision changed no security policy.
 
