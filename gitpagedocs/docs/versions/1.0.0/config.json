@@ -1,0 +1,99 @@
+{
+  "routes-md": [
+    {
+      "id": 1,
+      "title": {
+        "pt": "Visão geral",
+        "en": "Overview",
+        "es": "Visión general"
+      },
+      "path": {
+        "pt": "gitpagedocs/docs/versions/1.0.0/pt/index.md",
+        "en": "gitpagedocs/docs/versions/1.0.0/en/index.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/index.md"
+      },
+      "fullscreenEnabled": true,
+      "RouteguideBrand": true,
+      "RouteGuideTags": ["h1", "h2", "h3"]
+    },
+    {
+      "id": 2,
+      "title": {
+        "pt": "Arquitetura",
+        "en": "Architecture",
+        "es": "Arquitectura"
+      },
+      "path": {
+        "pt": "gitpagedocs/docs/versions/1.0.0/pt/architecture.md",
+        "en": "gitpagedocs/docs/versions/1.0.0/en/architecture.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/architecture.md"
+      },
+      "fullscreenEnabled": true,
+      "RouteguideBrand": true,
+      "RouteGuideTags": ["h1", "h2", "h3"]
+    },
+    {
+      "id": 3,
+      "title": {
+        "pt": "Operação e validação",
+        "en": "Operations and validation",
+        "es": "Operación y validación"
+      },
+      "path": {
+        "pt": "gitpagedocs/docs/versions/1.0.0/pt/operations.md",
+        "en": "gitpagedocs/docs/versions/1.0.0/en/operations.md",
+        "es": "gitpagedocs/docs/versions/1.0.0/es/operations.md"
+      },
+      "fullscreenEnabled": true,
+      "RouteguideBrand": true,
+      "RouteGuideTags": ["h1", "h2", "h3"]
+    }
+  ],
+  "menus-header-md": [
+    {
+      "id": 1,
+      "pt": {
+        "title": "Visão geral",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/index.md"
+      },
+      "en": {
+        "title": "Overview",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/en/index.md"
+      },
+      "es": {
+        "title": "Visión general",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/index.md"
+      }
+    },
+    {
+      "id": 2,
+      "pt": {
+        "title": "Arquitetura",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/architecture.md"
+      },
+      "en": {
+        "title": "Architecture",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/en/architecture.md"
+      },
+      "es": {
+        "title": "Arquitectura",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/architecture.md"
+      }
+    },
+    {
+      "id": 3,
+      "pt": {
+        "title": "Operação e validação",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/pt/operations.md"
+      },
+      "en": {
+        "title": "Operations and validation",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/en/operations.md"
+      },
+      "es": {
+        "title": "Operación y validación",
+        "path-click": "gitpagedocs/docs/versions/1.0.0/es/operations.md"
+      }
+    }
+  ]
+}

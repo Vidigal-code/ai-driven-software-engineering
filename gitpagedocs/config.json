@@ -1,0 +1,44 @@
+{
+  "site": {
+    "name": "AI-Driven Software Engineering",
+    "SiteHeaderName": "AI-Driven Software Engineering",
+    "ProjectLink": "https://github.com/Vidigal-code/ai-driven-software-engineering",
+    "FooterLinkName": "AI-Driven Software Engineering",
+    "FooterLinkUrl": "https://github.com/Vidigal-code/ai-driven-software-engineering",
+    "docsVersion": "1.0.0",
+    "rendering": "https://vidigal-code.github.io/ai-driven-software-engineering/",
+    "defaultLanguage": "pt",
+    "languages": {
+      "pt": true,
+      "en": true,
+      "es": true
+    },
+    "ThemeDefault": "aurora-dark",
+    "ThemeModeDefault": "dark",
+    "documentNavigation": {
+      "position": "center"
+    },
+    "repositorySearchHome": false,
+    "layoutsConfigPathOficial": true,
+    "layoutsConfigPathTemplatesOficial": "https://github.com/Vidigal-code/git-page-docs/blob/v0.0.32/gitpagelayouts/templates",
+    "layoutsConfigPathOficialUrl": "https://github.com/Vidigal-code/git-page-docs/blob/v0.0.32/gitpagelayouts/layoutsConfig.json"
+  },
+  "routes": [],
+  "menus-header": [],
+  "VersionControl": {
+    "versions": [
+      {
+        "id": "1.0.0",
+        "path": "gitpagedocs/docs/versions/1.0.0/config.json",
+        "ProjectLink": "https://github.com/Vidigal-code/ai-driven-software-engineering",
+        "UpdateDate": "2026-11-29",
+        "branch": [
+          {
+            "name": "main",
+            "url": "https://github.com/Vidigal-code/ai-driven-software-engineering/tree/main"
+          }
+        ]
+      }
+    ]
+  }
+}

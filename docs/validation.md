@@ -69,7 +69,15 @@ Após relato de conexão recusada por clientes IPv6, a publicação adicional `[
 - Frontend: `sha256:2f681ea60bd62b162bbdc4a033457936e30c46c3c46463687f4e7de565f3ef2d`.
 - PostgreSQL: `sha256:aeedeb9068df31cd57edd68fbc7753dda7f2b5ef41aa212dcda93215d3c45e80`.
 
-Relatórios anteriores foram preservados para rastrear as correções; apenas os arquivos e digests da tabela correspondem às imagens atuais. O scan de filesystem não possui digest de imagem. Seis arquivos de infraestrutura tiveram 0 issues na análise por arquivo do Sonar; Markdown, YAML, JSON, shell, PowerShell e configuração Nginx usam validadores correspondentes, pois essas linguagens/configurações não são cobertas por essa operação do MCP. Actionlint, ShellCheck, schema oficial Postman, parser PowerShell, Compose e validação documental passaram. GitPageDocs teve descoberta e leituras reais; não existe configuração de site para alegar aprovação de `validate_docs`.
+Relatórios anteriores foram preservados para rastrear as correções; apenas os arquivos e digests da tabela correspondem às imagens atuais. O scan de filesystem não possui digest de imagem. Seis arquivos de infraestrutura tiveram 0 issues na análise por arquivo do Sonar; Markdown, YAML, JSON, shell, PowerShell e configuração Nginx usam validadores correspondentes, pois essas linguagens/configurações não são cobertas por essa operação do MCP. Actionlint, ShellCheck, schema oficial Postman, parser PowerShell, Compose e validação documental passaram. Naquele levantamento, GitPageDocs teve descoberta e leituras reais; ainda não havia configuração de site para alegar aprovação de `validate_docs`.
+
+## GitPageDocs 0.0.32 — integração em 29/11/2026
+
+- Contrato documental: três rotas e três entradas de menu, cada uma com destinos PT/EN/ES existentes; `node --test scripts/gitpagedocs.test.mjs` falhou antes da criação do site e passou após a implementação (1/1).
+- MCP GitPageDocs com escopo deste repositório: 20 tools e 7 resources descobertos; `list_files`, `read_file` da configuração e do teste, `project://config` e `project://readme` passaram.
+- Os dois JSON de configuração passaram no parser; `actionlint` v1.7.7 passou no novo workflow; os seis SHAs das Actions foram confirmados pela API oficial do GitHub. `git diff --check` passou.
+- SonarQube `analyze_code_snippet` no teste JavaScript, projectKey `ai-driven-software-engineering`, scope TEST: 0 issues. Markdown, JSON e YAML não são aceitos por essa operação; parser, teste de rotas, actionlint e revisão verificam esses arquivos.
+- Build e publicação do Pages, URL direta `/v/1.0.0/?lang=en` e gates completos de CI aguardam o commit e os runs remotos. Nenhuma aprovação remota é antecipada.
 
 ## Versões registradas
 
@@ -163,7 +171,15 @@ After a connection-refused report from IPv6 clients, the additional `[::1]:5432`
 - Frontend: `sha256:2f681ea60bd62b162bbdc4a033457936e30c46c3c46463687f4e7de565f3ef2d`.
 - PostgreSQL: `sha256:aeedeb9068df31cd57edd68fbc7753dda7f2b5ef41aa212dcda93215d3c45e80`.
 
-Earlier reports were preserved to trace corrections; only the files and digests in the table correspond to current images. Filesystem scanning has no image digest. Six infrastructure files had 0 issues in per-file Sonar analysis; Markdown, YAML, JSON, shell, PowerShell and Nginx configuration use corresponding validators because this MCP operation does not cover those languages/configurations. Actionlint, ShellCheck, official Postman schema, PowerShell parser, Compose and documentation validation passed. GitPageDocs discovery and reads ran; there is no site configuration to claim `validate_docs` approval.
+Earlier reports were preserved to trace corrections; only the files and digests in the table correspond to current images. Filesystem scanning has no image digest. Six infrastructure files had 0 issues in per-file Sonar analysis; Markdown, YAML, JSON, shell, PowerShell and Nginx configuration use corresponding validators because this MCP operation does not cover those languages/configurations. Actionlint, ShellCheck, official Postman schema, PowerShell parser, Compose and documentation validation passed. At that earlier check, GitPageDocs discovery and reads ran; no site configuration yet existed to claim `validate_docs` approval.
+
+## GitPageDocs 0.0.32 — integration on 2026-11-29
+
+- Documentation contract: three routes and three menu entries, each with existing PT/EN/ES destinations; `node --test scripts/gitpagedocs.test.mjs` failed before the site existed and passed after implementation (1/1).
+- GitPageDocs MCP scoped to this repository: 20 tools and 7 resources discovered; `list_files`, `read_file` for config and test, `project://config`, and `project://readme` passed.
+- Both configuration JSON files passed parsing; actionlint v1.7.7 passed the new workflow; all six Action SHAs were confirmed through GitHub's official API. `git diff --check` passed.
+- SonarQube `analyze_code_snippet` on the JavaScript test, projectKey `ai-driven-software-engineering`, TEST scope: 0 issues. Markdown, JSON, and YAML are not accepted by this operation; parsing, route test, actionlint, and review cover those files.
+- The Pages build/deploy, direct URL `/v/1.0.0/?lang=en`, and full CI gates await the commit and remote runs. No remote approval is claimed in advance.
 
 ## Recorded versions
 
